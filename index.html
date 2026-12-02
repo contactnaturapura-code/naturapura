@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NaturaPura — Productos capilares naturales</title>
+<meta name="description" content="NaturaPura: shampoo, acondicionador y kits capilares artesanales hechos con plantas medicinales. Envíos nacionales e internacionales.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Montserrat',sans-serif;line-height:1.6;color:#333;background:#fafafa}
+:root{--v:#007b5e;--vo:#005f46;--beige:#f5efe4;--tierra:#8a6d4b}
+
+/* HEADER */
+.header{background:#fff;border-bottom:1px solid #ddd;padding:12px 20px;position:sticky;top:0;z-index:1000}
+.container{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;text-decoration:none}
+.logo{height:50px;margin-right:10px;border-radius:8px}
+.brand-name{font-size:1.6rem;font-weight:600;color:var(--v)}
+.nav-list{list-style:none;display:flex;gap:18px;flex-wrap:wrap}
+.nav-list a{text-decoration:none;color:#333;font-weight:500;font-size:.95rem;transition:color .3s}
+.nav-list a:hover{color:var(--v)}
+.cart{position:relative;cursor:pointer;font-size:1.6rem;background:none;border:none}
+.cart-count{position:absolute;top:-8px;right:-10px;background:red;color:#fff;font-size:.8rem;padding:2px 6px;border-radius:50%}
+
+/* HERO */
+.hero{text-align:center;padding:70px 20px;background:linear-gradient(135deg,#e6f7f1,#fff)}
+.hero h1{font-size:2.5rem;color:var(--v);margin-bottom:20px}
+.hero p{font-size:1.2rem;max-width:700px;margin:0 auto 22px;color:#555}
+.trust-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #bfe3d7;color:var(--vo);padding:8px 16px;border-radius:30px;font-size:.88rem;font-weight:600;margin-bottom:20px;box-shadow:0 2px 6px rgba(0,123,94,.08)}
+
+/* SECCIONES */
+.sec{max-width:1200px;margin:40px auto;padding:0 20px}
+.sec h2{text-align:center;font-size:2rem;margin-bottom:10px;color:var(--v)}
+.sec .sub{text-align:center;color:#666;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+
+/* PRODUCTOS */
+.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:15px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.1);transition:transform .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px)}
+.card img{width:100%;height:220px;object-fit:contain;border-radius:8px;margin-bottom:12px;background:#f3f3f3;cursor:pointer}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{font-size:.95rem;margin-bottom:8px}
+.card .price{margin-top:auto}
+.price{font-weight:700;color:var(--v);font-size:1.1rem}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.btn{background:var(--v);color:#fff;padding:8px 12px;border:none;border-radius:6px;cursor:pointer;font-size:.9rem;font-family:inherit;font-weight:500;transition:background .3s}
+.btn:hover{background:var(--vo)}
+.btn.alt{background:#fff;color:var(--v);border:1px solid var(--v)}
+.btn.alt:hover{background:#e6f7f1}
+.btn.red{background:#b3402f}
+
+/* HISTORIA */
+.historia{background:var(--beige);padding:50px 20px;margin:40px 0}
+.historia .box{max-width:850px;margin:0 auto}
+.historia h2{text-align:center;color:var(--tierra);font-size:2rem}
+.historia h3{text-align:center;font-style:italic;color:var(--v);margin:6px 0 22px;font-weight:500}
+.historia p{margin-bottom:14px;text-align:justify}
+
+/* INGREDIENTES */
+.ing{background:#fff;border-top:4px solid var(--v);border-radius:10px;padding:16px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.ing h3{color:var(--tierra);margin-bottom:6px}
+.ing ul{padding-left:18px;font-size:.92rem}
+.ing li{margin-bottom:6px}
+
+/* CONSEJOS */
+details{background:#fff;border:1px solid #ddd;border-radius:10px;margin-bottom:12px;padding:0 16px}
+summary{cursor:pointer;font-weight:600;color:var(--v);padding:14px 0}
+details ul{padding:0 0 14px 20px}
+details li{margin-bottom:6px}
+
+/* POR QUE ELEGIR Y GARANTIAS */
+.why{background:linear-gradient(135deg,#e6f7f1,var(--beige));padding:45px 20px;margin-top:40px}
+.why .sec{margin:0 auto}
+.why .item{background:#fff;border-radius:10px;padding:18px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.why .item span{font-size:2rem}
+.why .item h3{color:var(--v);margin:6px 0;font-size:1.05rem}
+.why .item p{font-size:.9rem;color:#555}
+.nota{font-size:.8rem;color:#777;text-align:center;margin-top:14px}
+
+/* MODALES */
+.modal{display:none;position:fixed;z-index:2000;inset:0;background:rgba(0,0,0,.8);align-items:center;justify-content:center;overflow-y:auto;padding:15px}
+.modal-box{background:#fff;border-radius:12px;max-width:720px;width:100%;padding:24px;position:relative;animation:fadeIn .4s;max-height:92vh;overflow-y:auto}
+.modal-box img{max-width:100%;max-height:260px;display:block;margin:0 auto 12px;border-radius:8px}
+.modal-box h3{margin-bottom:8px;color:var(--v);text-align:center;font-size:1.35rem}
+.modal-box h4{color:var(--tierra);margin:14px 0 6px;font-size:1rem}
+.modal-box ul{padding-left:20px}
+.modal-box .price{text-align:center;margin:12px 0}
+.close{position:absolute;top:10px;right:14px;color:#333;font-size:30px;font-weight:bold;cursor:pointer;background:none;border:none}
+.lightbox{display:none;position:fixed;inset:0;z-index:2500;background:rgba(0,0,0,.9);align-items:center;justify-content:center;padding:15px;cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:88vh;object-fit:contain;border-radius:8px;animation:fadeIn .3s}
+.lightbox .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-size:.95rem}
+.lightbox .close{color:#fff;top:10px;right:18px}
+.pend{font-size:.85rem;color:#a06a00;background:#fff6e0;padding:6px 10px;border-radius:6px}
+
+/* CARRITO */
+.cart-sidebar{position:fixed;top:0;right:-100%;width:370px;max-width:100%;height:100%;background:#fff;box-shadow:-2px 0 6px rgba(0,0,0,.2);transition:right .4s;padding:20px;z-index:3000;display:flex;flex-direction:column}
+.cart-sidebar.active{right:0}
+.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cart-head h3{color:var(--v)}
+.cart-items{flex-grow:1;overflow-y:auto;margin-bottom:12px}
+.cart-item{border-bottom:1px solid #eee;padding:10px 0}
+.cart-item .top{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;font-weight:600}
+.cart-item .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:.85rem}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:26px;height:26px;border:1px solid var(--v);background:#fff;color:var(--v);border-radius:50%;cursor:pointer;font-size:1rem}
+.del{background:none;border:none;cursor:pointer;font-size:1rem}
+.empty{text-align:center;color:#777;margin-top:30px}
+.cart-footer{border-top:1px solid #ddd;padding-top:10px}
+.total{font-weight:700;font-size:1.05rem;margin-bottom:4px;color:var(--v)}
+.cart-footer .btn{width:100%;margin-top:8px;padding:10px}
+
+/* PEDIDO Y CONFIANZA */
+.trust-banner{background:#e8f6f1;border:1px solid #b6e0d2;border-radius:8px;padding:12px;margin:10px 0 14px;font-size:.84rem;color:#1d4e3e}
+.trust-banner strong{display:block;font-size:.92rem;margin-bottom:4px;color:var(--vo)}
+.trust-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;text-align:center}
+.trust-step{background:#fff;padding:8px 6px;border-radius:6px;border:1px solid #d2ece3;font-size:.78rem}
+.trust-step b{display:block;color:var(--v);font-size:.85rem}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-full{grid-column:1 / -1}
+.form label{display:block;font-weight:600;font-size:.84rem;margin-top:6px;color:#444}
+.form input, .form select{width:100%;padding:9px;border:1px solid #ccc;border-radius:6px;font-family:inherit;font-size:.9rem;margin-top:3px;background:#fff}
+.form input:focus, .form select:focus{outline:none;border-color:var(--v);box-shadow:0 0 0 2px rgba(0,123,94,.15)}
+
+.shipping-note{background:#fff9e6;border-left:4px solid #e0a800;padding:9px 12px;font-size:.82rem;color:#664d03;margin-top:10px;border-radius:4px}
+.resumen{background:#f6f6f6;border:1px solid #e2e2e2;border-radius:8px;padding:12px;margin:10px 0;font-size:.82rem;white-space:pre-wrap;font-family:inherit;max-height:190px;overflow-y:auto}
+.nequi{background:#fdeef6;border:1px solid #e0a4c4;border-radius:8px;padding:14px;text-align:center;margin:12px 0}
+.nequi strong{font-size:1.45rem;color:#7a1f57;letter-spacing:1px;display:block;margin:4px 0}
+.nequi .titular{font-size:.85rem;color:#5a1740;font-weight:600}
+.aviso{font-size:.83rem;color:#444;background:#f0f4f8;padding:10px;border-radius:6px;margin-bottom:12px;border-left:4px solid var(--v)}
+.action-btns{display:flex;flex-direction:column;gap:8px}
+.btn-wa{background:#25d366;font-weight:600;font-size:.98rem}.btn-wa:hover{background:#1ebe5d}
+
+/* CONTACTO / FOOTER */
+.contacto{background:#f1f1f1;padding:40px 20px;text-align:center}
+.contacto h2{font-size:2rem;margin-bottom:20px;color:var(--v)}
+.contacto p{margin:10px 0;font-size:1.1rem}
+.contacto a{color:var(--v);text-decoration:none;font-weight:bold}
+footer{background:var(--v);color:#fff;text-align:center;padding:15px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5000;font-size:.9rem}
+#toast.on{opacity:1}
+@keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+@media(max-width:768px){
+  .container{flex-wrap:wrap}
+  .nav-list{gap:10px}
+  .hero h1{font-size:2rem}
+  .cart-sidebar{width:100%}
+  .form-grid{grid-template-columns:1fr}
+  .trust-steps{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <a href="#inicio" class="brand" aria-label="NaturaPura - Inicio">
+      <img id="imgLogo" src="logon.jpg" data-base="logon" data-i="0" alt="Logo NaturaPura" class="logo" width="120" height="50" onerror="nextExt(this)">
+      <span class="brand-name">NaturaPura</span>
+    </a>
+    <nav aria-label="Menú principal">
+      <ul class="nav-list">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#historia">Nuestra historia</a></li>
+        <li><a href="#beneficios">Beneficios naturales</a></li>
+        <li><a href="#consejos">Consejos capilares</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#" onclick="toggleCart();return false;">Carrito de compras</a></li>
+      </ul>
+    </nav>
+    <button class="cart" onclick="toggleCart()" aria-label="Abrir carrito">🛒<span id="cartCount" class="cart-count">0</span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="inicio" class="hero">
+  <div class="trust-pill">🔒 Compra Protegida · Envíos Nacionales e Internacionales con Guía de Rastreo</div>
+  <h1>Bienvenido a NaturaPura 🌿</h1>
+  <p>Tratamiento Capilar (Shampoo y acondicionadores) artesanales hechos con plantas medicinales y saberes ancestrales. ¡Cuida tu cabello de forma natural!</p>
+  <a href="#productos" class="btn" style="text-decoration:none;display:inline-block;padding:12px 24px;font-size:1rem">Ver productos</a>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos" class="sec">
+  <h2>Nuestros Productos</h2>
+  <p class="sub">Dos líneas artesanales: Coco, Almendra y Sábila · Eucalipto, Romero y Quina</p>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<!-- NUESTRA HISTORIA -->
+<section id="historia" class="historia">
+  <div class="box">
+    <h2>Nuestra historia</h2>
+    <h3>La Sabiduría de las Plantas Sagradas</h3>
+    <p>Hace cientos de años, en las tierras sagradas del Macizo Colombiano, las comunidades indígenas veían las plantas no solo como recursos, sino como seres vivos con energía curativa. Los sabedores ancestrales, guardianes de la sabiduría de la tierra, utilizaban la sábila, la miel y el romero en rituales para sanar y revitalizar.</p>
+    <p>La sábila, conocida como la "planta de la inmortalidad", era considerada un regalo de la tierra, capaz de restaurar la salud del cabello y la piel con su pureza y poder hidratante. El romero, por su parte, era una planta sagrada, usada en ceremonias para fortalecer el espíritu y estimular la vida, mientras que la miel, elaborada por las abejas en perfecta armonía con las flores, representaba la dulzura de la vida y la capacidad de sanar desde el interior.</p>
+    <p>Los ancestros combinaban estas plantas en una mezcla sagrada que aplicaban en sus cabellos como un símbolo de renovación. Cada lavada no solo era un acto de higiene, sino una armonización con la naturaleza, un rito para fortalecer su conexión con la Pachamama, buscando protección y vitalidad.</p>
+  </div>
+</section>
+
+<!-- BENEFICIOS NATURALES -->
+<section id="beneficios" class="sec">
+  <h2>Beneficios de los ingredientes naturales</h2>
+  <p class="sub">Lo que la tradición y el cuidado capilar nos enseñan de cada planta</p>
+  <div class="grid">
+    <div class="ing"><h3>🧅 Cebolla</h3><p>Ayuda a estimular el crecimiento del cabello y mejora la circulación del cuero cabelludo.</p></div>
+    <div class="ing"><h3>🌿 Romero</h3><p>Tradicionalmente utilizado para fortalecer el cabello y cuidar el cuero cabelludo.</p></div>
+    <div class="ing"><h3>🪴 Sábila</h3><p>Aporta hidratación y ayuda a calmar la irritación del cuero cabelludo.</p></div>
+    <div class="ing"><h3>🥥 Coco</h3><p>Nutre y suaviza el cabello, aportándole brillo.</p></div>
+    <div class="ing"><h3>🍯 Miel</h3><p>Ayuda a humectar y nutrir el cabello, dejándolo suave y brillante.</p></div>
+    <div class="ing"><h3>🍃 Eucalipto</h3><ul>
+      <li><b>Apoya el crecimiento:</b> ayuda a activar la circulación del cuero cabelludo, favoreciendo que los nutrientes lleguen al folículo piloso.</li>
+      <li><b>Limpia y equilibra la grasa:</b> sus propiedades astringentes ayudan a regular el exceso de sebo y a eliminar impurezas sin resecar.</li>
+      <li><b>Cuida el cuero cabelludo:</b> tradicionalmente usado para aliviar la picazón, calmar la irritación y reducir la descamación.</li>
+      <li><b>Brillo y suavidad:</b> ayuda a hidratar y mejorar la textura, dejando el cabello más suave, manejable y con brillo natural.</li></ul></div>
+    <div class="ing"><h3>🌳 Quina</h3><ul>
+      <li><b>Ayuda a reducir la caída:</b> tradicionalmente utilizada en el cuidado del cabello con tendencia a caerse.</li>
+      <li><b>Fortalece desde la raíz:</b> nutre y revitaliza los folículos debilitados, aportando fuerza y resistencia frente al quiebre.</li>
+      <li><b>Volumen y cuerpo:</b> contribuye a dar cuerpo y vitalidad a los cabellos finos o sin vida.</li>
+      <li><b>Equilibra el cuero cabelludo:</b> ayuda a regular el exceso de grasa y a proteger el cabello de agresiones externas.</li></ul></div>
+  </div>
+</section>
+
+<!-- CONSEJOS CAPILARES -->
+<section id="consejos" class="sec">
+  <h2>Conoce más sobre el cuidado de tu cabello</h2>
+  <p class="sub">Toca cada categoría para ver los consejos</p>
+  <details open><summary>💆 Consejos de cuidado del cabello</summary><ul>
+    <li><b>Masajea el cuero cabelludo:</b> ayuda a mejorar la circulación y promover el crecimiento del cabello.</li>
+    <li><b>Enjuaga con agua fría:</b> ayuda a mantener el cabello con una apariencia más brillante.</li>
+    <li><b>No abuses del calor:</b> minimiza el uso de planchas y secadores para evitar el daño.</li>
+    <li><b>Cepilla suavemente:</b> evita el cepillado agresivo para prevenir la rotura del cabello.</li>
+    <li><b>Utiliza acondicionador regularmente:</b> ayuda a mantener el cabello hidratado y manejable.</li></ul></details>
+  <details><summary>🧴 Consejos de uso de los productos</summary><ul>
+    <li><b>Aplica shampoo dos veces:</b> la primera limpieza elimina la suciedad y la segunda permite completar el lavado.</li>
+    <li>Utiliza productos adecuados para tu tipo de cabello.</li>
+    <li>Deja actuar el acondicionador según las indicaciones del producto.</li>
+    <li>Evita el uso excesivo de productos agresivos.</li>
+    <li>Complementa tu rutina con mascarillas capilares cuando sea apropiado.</li></ul></details>
+  <details><summary>🌱 Hábitos saludables para el cabello</summary><ul>
+    <li><b>Come saludablemente:</b> una dieta equilibrada aporta nutrientes importantes para el cabello.</li>
+    <li>Bebe suficiente agua.</li>
+    <li>Evita el estrés y procura momentos de descanso.</li>
+    <li>Duerme bien.</li>
+    <li>Protege tu cabello de la exposición excesiva al sol.</li></ul></details>
+</section>
+
+<!-- POR QUE ELEGIR Y GARANTIAS DE COMPRA -->
+<section class="why">
+  <div class="sec">
+    <h2>¿Por qué comprar con confianza en NaturaPura?</h2>
+    <div class="grid" style="margin-top:20px">
+      <div class="item"><span>🛡️</span><h3>Compra 100% Protegida</h3><p>Tu pedido queda registrado con número de orden único y respaldo directo por WhatsApp y correo.</p></div>
+      <div class="item"><span>🚚</span><h3>Envíos a Todo Destino</h3><p>Despachos locales en Popayán, a toda Colombia y envíos internacionales con guía de rastreo.</p></div>
+      <div class="item"><span>🤲</span><h3>Elaboración Artesanal</h3><p>Productos frescos elaborados con dedicación e ingredientes naturales seleccionados.</p></div>
+      <div class="item"><span>📦</span><h3>Empaque Seguro</h3><p>Sellado protector antiderrames para que tus productos lleguen intactos hasta tu puerta.</p></div>
+    </div>
+    <p class="nota">Información proporcionada por NaturaPura · Atención personalizada en cada envío.</p>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contacto">
+  <h2>Contáctanos</h2>
+  <p>📧 Correo: <a href="mailto:contactnatura@gmail.com">contactnatura@gmail.com</a></p>
+  <p>📱 WhatsApp: <a href="https://wa.me/573239229622">+57 323 922 9622</a></p>
+  <p>📍 Ubicación: Popayán, Cauca - Colombia</p>
+</section>
+
+<footer><p>&copy; 2026 NaturaPura. Todos los derechos reservados.</p></footer>
+
+<!-- MODAL PRODUCTO -->
+<div id="imgModal" class="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()" aria-label="Cerrar">&times;</button>
+    <img id="modalImage" src="" alt="">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <p class="price" id="modalPrice"></p>
+    <button class="btn" id="modalAddBtn" style="width:100%;padding:10px">Agregar al carrito</button>
+  </div>
+</div>
+
+<!-- VISOR DE IMAGEN COMPLETA -->
+<div id="lightbox" class="lightbox" onclick="closeImage()">
+  <button class="close" onclick="closeImage()" aria-label="Cerrar">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="cap" id="lightboxCap"></div>
+</div>
+
+<!-- CARRITO LATERAL -->
+<div id="cartSidebar" class="cart-sidebar">
+  <div class="cart-head"><h3>Tu Carrito 🛒</h3><button class="close" style="position:static" onclick="toggleCart()" aria-label="Cerrar carrito">&times;</button></div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-footer">
+    <p id="cartUnits" style="font-size:.9rem;color:#666"></p>
+    <p class="total" id="cartTotal">Total: $0 COP</p>
+    <button class="btn" onclick="openOrder()">Continuar con datos de envío y pago</button>
+    <button class="btn red" onclick="clearCart()">Vaciar carrito</button>
+  </div>
+</div>
+
+<!-- MODAL PEDIDO CON DATOS COMPLETOS Y SEGURIDAD -->
+<div id="orderModal" class="modal" onclick="if(event.target===this)closeOrder()">
+  <div class="modal-box">
+    <button class="close" onclick="closeOrder()" aria-label="Cerrar">&times;</button>
+    <h3>Datos de Envío y Pago Seguro 🔒</h3>
+
+    <!-- BLOQUE DE CONFIANZA PARA EL CLIENTE -->
+    <div class="trust-banner">
+      <strong>🛡️ Tu compra está protegida en todo momento</strong>
+      Recibirás confirmación inmediata por correo y WhatsApp, junto con el número de guía de transportadora una vez despachemos tu pedido.
+      <div class="trust-steps">
+        <div class="trust-step"><b>1. Registra tus datos</b>Generamos tu orden única</div>
+        <div class="trust-step"><b>2. Pago verificado</b>Transfiere y envía soporte</div>
+        <div class="trust-step"><b>3. Envío rastreable</b>Recibe tu guía de entrega</div>
+      </div>
+    </div>
+
+    <div class="form">
+      <div class="form-grid">
+        <div>
+          <label for="cName">Nombre completo *</label>
+          <input id="cName" type="text" placeholder="Ej: María Fernanda Gómez" oninput="buildSummary()" autocomplete="name">
+        </div>
+        <div>
+          <label for="cDoc">Cédula / ID / Pasaporte *</label>
+          <input id="cDoc" type="text" placeholder="Requerido para guía de envío" oninput="buildSummary()">
+        </div>
+        <div>
+          <label for="cPhone">Teléfono / WhatsApp (con indicativo) *</label>
+          <input id="cPhone" type="tel" placeholder="Ej: +57 300 123 4567" oninput="buildSummary()" autocomplete="tel">
+        </div>
+        <div>
+          <label for="cEmail">Correo electrónico *</label>
+          <input id="cEmail" type="email" placeholder="Para enviarte soporte y guía" oninput="buildSummary()" autocomplete="email">
+        </div>
+        <div>
+          <label for="cCountry">País de destino *</label>
+          <select id="cCountry" onchange="togglePostalHint(); buildSummary()">
+            <option value="Colombia">Colombia</option>
+            <option value="Estados Unidos">Estados Unidos</option>
+            <option value="España">España</option>
+            <option value="Ecuador">Ecuador</option>
+            <option value="México">México</option>
+            <option value="Chile">Chile</option>
+            <option value="Perú">Perú</option>
+            <option value="Otro país">Otro país (especificar en notas)</option>
+          </select>
+        </div>
+        <div>
+          <label for="cState">Departamento / Estado / Provincia *</label>
+          <input id="cState" type="text" placeholder="Ej: Cauca, Antioquia, Florida..." oninput="buildSummary()">
+        </div>
+        <div>
+          <label for="cCity">Ciudad / Municipio *</label>
+          <input id="cCity" type="text" placeholder="Ej: Popayán, Bogotá, Miami..." oninput="buildSummary()">
+        </div>
+        <div>
+          <label for="cZip">Código Postal <span id="zipReq">(opcional en Col.)</span></label>
+          <input id="cZip" type="text" placeholder="Ej: 190001 / 33101" oninput="buildSummary()" autocomplete="postal-code">
+        </div>
+        <div class="form-full">
+          <label for="cAddr">Dirección exacta (Calle, número, barrio, apto/casa) *</label>
+          <input id="cAddr" type="text" placeholder="Ej: Calle 5 # 10-20, Barrio Centro, Apto 302" oninput="buildSummary()" autocomplete="street-address">
+        </div>
+        <div class="form-full">
+          <label for="cNotes">Indicaciones adicionales de entrega (opcional)</label>
+          <input id="cNotes" type="text" placeholder="Ej: Dejar en portería, nombre de quien recibe, país si elegiste 'Otro'" oninput="buildSummary()">
+        </div>
+      </div>
+    </div>
+
+    <div class="shipping-note" id="shippingNote">
+      📦 <b>Nota sobre el envío:</b> El valor mostrado corresponde a los productos. Si estás fuera de Popayán o en el exterior, confirmaremos contigo por WhatsApp el costo exacto de la transportadora según tu ciudad/país antes o junto con tu comprobante.
+    </div>
+
+    <h4>Resumen oficial de tu orden</h4>
+    <pre class="resumen" id="orderSummary"></pre>
+
+    <div class="nequi">
+      <span>Transferencia directa por Nequi (Colombia)</span>
+      <strong id="nequiNum">3104493773</strong>
+      <span class="titular">Cuenta Oficial NaturaPura · Verificada</span><br>
+      <button class="btn alt" style="margin-top:8px" onclick="copyNequi()">📋 Copiar número Nequi</button>
+    </div>
+
+    <p class="aviso">
+      ✅ <b>Respaldo doble:</b> Al pulsar el botón verde, tus datos quedarán registrados automáticamente en nuestro correo oficial (<b>contactnatura@gmail.com</b>) y se abrirá nuestro WhatsApp para que nos envíes la captura de tu pago o coordines el envío internacional.
+    </p>
+
+    <div class="action-btns">
+      <button class="btn btn-wa" id="btnConfirm" style="width:100%;padding:12px" onclick="confirmOrder()">✅ Confirmar pedido (Guardar en Correo y abrir WhatsApp)</button>
+      <button class="btn alt" style="width:100%;padding:9px" onclick="copyOrderSummary()">📄 Copiar resumen del pedido</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ===== CONFIGURACIÓN ===== */
+const IMG_EXT = 'png';
+const EXTS = [IMG_EXT, 'png', 'jpg', 'jpeg', 'webp', 'PNG', 'JPG', 'JPEG', 'WEBP'].filter((e, i, a) => a.indexOf(e) === i);
+const IMG_DIR = '';
+const NEQUI = '3104493773';
+const WA = '573239229622';
+const STORE_EMAIL = 'contactnatura@gmail.com'; // Correo donde llegarán los pedidos automáticamente
+
+/* ===== CATÁLOGO ===== */
+const B_CAS = [
+  ['Coco', ['Nutre e hidrata el cabello.', 'Ayuda a suavizar la fibra capilar.', 'Aporta brillo y facilita el manejo del cabello.']],
+  ['Almendra', ['Rica en vitamina E.', 'Ayuda a nutrir y suavizar el cabello.', 'Contribuye a mejorar su apariencia y manejabilidad.', 'Ayuda a reducir la resequedad.']],
+  ['Sábila', ['Aporta hidratación.', 'Ayuda a cuidar el cabello seco o maltratado.', 'Contribuye al cuidado del cuero cabelludo.']]
+];
+const B_ERQ = [
+  ['Romero', ['Tradicionalmente utilizado para el cuidado del cuero cabelludo.', 'Se asocia con la estimulación de la circulación mediante masajes.', 'Ayuda a complementar las rutinas de cuidado capilar.']],
+  ['Eucalipto', [
+    'Apoya el crecimiento: ayuda a activar la circulación del cuero cabelludo, favoreciendo que los nutrientes lleguen al folículo piloso.',
+    'Limpia y equilibra la grasa: sus propiedades astringentes ayudan a regular el exceso de sebo y a eliminar impurezas sin resecar.',
+    'Cuida el cuero cabelludo: tradicionalmente usado para aliviar la picazón, calmar la irritación y reducir la descamación.',
+    'Brillo y suavidad: ayuda a hidratar y mejorar la textura, dejando el cabello más suave, manejable y con brillo natural.']],
+  ['Quina', [
+    'Ayuda a reducir la caída: tradicionalmente utilizada en el cuidado del cabello con tendencia a caerse.',
+    'Fortalece desde la raíz: nutre y revitaliza los folículos debilitados, aportando fuerza y resistencia frente al quiebre.',
+    'Volumen y cuerpo: contribuye a dar cuerpo y vitalidad a los cabellos finos o sin vida.',
+    'Equilibra el cuero cabelludo: ayuda a regular el exceso de grasa y a proteger el cabello de agresiones externas.']]
+];
+const TIPS_CAS = ['Aplicar según las indicaciones del producto.', 'Distribuir uniformemente sobre el cabello.', 'Evitar el contacto con los ojos.'];
+const TIPS_ERQ = ['Realizar una prueba de sensibilidad antes de usar un producto nuevo.', 'Evitar el contacto con los ojos.', 'Masajear suavemente el cuero cabelludo al aplicar.'];
+const USO_SH = ['Aplica sobre el cabello húmedo y masajea el cuero cabelludo.', 'Enjuaga y repite una segunda vez para completar el lavado.'];
+const USO_AC = ['Aplica sobre medios y puntas después del shampoo.', 'Deja actuar según las indicaciones del producto y enjuaga.'];
+const USO_KIT = ['Usa el shampoo (dos aplicaciones) y luego el acondicionador, siguiendo las indicaciones de cada producto.'];
+
+const PRODUCTS = [
+  {id:'acond-cas', name:'Acondicionador Coco, Almendra, Sábila', short:'Acondicionador artesanal con coco, almendra y sábila.', img:'Acondicionador_C_A_S', price:35000, ings:'Coco, almendra y sábila', ben:B_CAS, uso:USO_AC, tips:TIPS_CAS, car:['Acondicionador artesanal.','Hidratación y suavidad.']},
+  {id:'acond-erq', name:'Acondicionador Eucalipto, Romero, Quina', short:'Acondicionador artesanal con eucalipto, romero y quina.', img:'Acondicionador_E_R_Q', price:35000, ings:'Eucalipto, romero y quina', ben:B_ERQ, uso:USO_AC, tips:TIPS_ERQ, car:['Acondicionador artesanal.','Elaborado con plantas medicinales.']},
+  {id:'kit-cas', name:'Kit Coco, Almendra, Sábila', short:'Shampoo + acondicionador + tónico con coco, almendra y sábila.', img:'kit_C_A_S', price:60000, ings:'Coco, almendra y sábila', ben:B_CAS, uso:USO_KIT, tips:TIPS_CAS, car:['Incluye shampoo, acondicionador y tónico.','Ideal para un cuidado completo o para regalar.']},
+  {id:'kit-erq', name:'Kit Eucalipto, Romero, Quina', short:'Shampoo + acondicionador + tónico con eucalipto, romero y quina.', img:'kit_E_R_Q', price:60000, ings:'Eucalipto, romero y quina', ben:B_ERQ, uso:USO_KIT, tips:TIPS_ERQ, car:['Incluye shampoo, acondicionador y tónico.','Ideal para un cuidado completo o para regalar.']},
+  {id:'sh-cas', name:'Shampoo Coco, Almendra, Sábila', short:'Shampoo artesanal con coco, almendra y sábila.', img:'Shampo_C_A_S', price:35000, ings:'Coco, almendra y sábila', ben:B_CAS, uso:USO_SH, tips:TIPS_CAS, car:['Shampoo artesanal.','Limpieza suave con plantas naturales.']},
+  {id:'sh-erq', name:'Shampoo Eucalipto, Romero, Quina', short:'Shampoo artesanal con eucalipto, romero y quina.', img:'Shampo_E_R_Q', price:35000, ings:'Eucalipto, romero y quina', ben:B_ERQ, uso:USO_SH, tips:TIPS_ERQ, car:['Shampoo artesanal.','Elaborado con plantas medicinales.']}
+];
+PRODUCTS.forEach(p => { p.base = IMG_DIR + p.img; p.src = p.base + '.' + EXTS[0]; });
+
+function nextExt(el){
+  const i = el.dataset.i === undefined ? 1 : +el.dataset.i;
+  if(i < EXTS.length){ el.dataset.i = i + 1; el.src = el.dataset.base + '.' + EXTS[i]; }
+  else { el.onerror = null; el.alt = 'No se encontró: ' + el.dataset.base; }
+}
+function imgOk(el){
+  const p = PRODUCTS.find(x => x.id === el.dataset.id);
+  if(p) p.src = el.src;
+}
+
+const money = n => '$' + n.toLocaleString('es-CO') + ' COP';
+const li = arr => '<ul>' + arr.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+
+/* ===== RENDER CATÁLOGO ===== */
+function renderProducts(){
+  document.getElementById('productGrid').innerHTML = PRODUCTS.map(p => `
+    <div class="card">
+      <img src="${p.src}" data-base="${p.base}" data-id="${p.id}" data-i="1" alt="${p.name}" onerror="nextExt(this)" onload="imgOk(this)" onclick="openImage('${p.id}')" title="Clic para ver la imagen completa">
+      <h3>${p.name}</h3>
+      <p>${p.short}</p>
+      <p class="price">${money(p.price)}</p>
+      <div class="btns">
+        <button class="btn" onclick="addToCart('${p.id}')">Agregar al carrito</button>
+        <button class="btn alt" onclick="openModal('${p.id}')">CONOCER BENEFICIOS</button>
+      </div>
+    </div>`).join('');
+}
+
+/* ===== MODAL PRODUCTO ===== */
+function openModal(id){
+  const p = PRODUCTS.find(x => x.id === id);
+  if(!p) return;
+  document.getElementById('modalImage').src = p.src;
+  document.getElementById('modalImage').alt = p.name;
+  document.getElementById('modalTitle').innerText = p.name;
+  let h = '<h4>Ingredientes principales</h4><p>' + p.ings + '.</p><h4>Bondades y beneficios</h4>';
+  p.ben.forEach(b => {
+    h += '<p><b>' + b[0] + ':</b></p>';
+    h += b[1] ? li(b[1]) : '<p class="pend">Información pendiente por completar.</p>';
+  });
+  h += '<h4>Características</h4>' + li(p.car);
+  h += '<h4>Recomendaciones de uso</h4>' + li(p.uso);
+  h += '<h4>Consejos de aplicación</h4>' + li(p.tips);
+  document.getElementById('modalBody').innerHTML = h;
+  document.getElementById('modalPrice').innerText = money(p.price);
+  document.getElementById('modalAddBtn').onclick = function(){ addToCart(p.id); closeModal(); toggleCart(true); };
+  document.getElementById('imgModal').style.display = 'flex';
+}
+function closeModal(){ document.getElementById('imgModal').style.display = 'none'; }
+
+/* ===== VISOR DE IMAGEN COMPLETA ===== */
+function openImage(id){
+  const p = PRODUCTS.find(x => x.id === id); if(!p) return;
+  const im = document.getElementById('lightboxImg');
+  im.src = p.src; im.alt = p.name;
+  document.getElementById('lightboxCap').innerText = p.name;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+function closeImage(){ document.getElementById('lightbox').style.display = 'none'; }
+
+/* ===== CARRITO ===== */
+let cart = [];
+let currentOrderId = '';
+
+function toast(msg){
+  const t = document.getElementById('toast'); t.innerText = msg; t.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600);
+}
+function addToCart(id){
+  const p = PRODUCTS.find(x => x.id === id); if(!p) return;
+  const it = cart.find(x => x.id === id);
+  if(it) it.qty++; else cart.push({id:p.id, name:p.name, price:p.price, qty:1});
+  updateCart(); toast('Agregado al carrito 🌿');
+}
+function changeQty(i, d){
+  cart[i].qty += d;
+  if(cart[i].qty <= 0) cart.splice(i, 1);
+  updateCart();
+}
+function removeFromCart(i){ cart.splice(i, 1); updateCart(); }
+function clearCart(){ if(cart.length && confirm('¿Vaciar el carrito?')){ cart = []; updateCart(); } }
+function cartTotals(){
+  return {units: cart.reduce((a,b) => a + b.qty, 0), total: cart.reduce((a,b) => a + b.price * b.qty, 0)};
+}
+function updateCart(){
+  const t = cartTotals();
+  document.getElementById('cartCount').innerText = t.units;
+  document.getElementById('cartUnits').innerText = 'Artículos: ' + t.units;
+  document.getElementById('cartTotal').innerText = 'Total: ' + money(t.total);
+  const box = document.getElementById('cartItems');
+  if(!cart.length){ box.innerHTML = '<p class="empty">Tu carrito está vacío 🌿<br>Agrega productos desde el catálogo.</p>'; }
+  else box.innerHTML = cart.map((it, i) => `
+    <div class="cart-item">
+      <div class="top"><span>${it.name}</span><button class="del" onclick="removeFromCart(${i})" aria-label="Eliminar">❌</button></div>
+      <div class="row">
+        <div class="qty"><button onclick="changeQty(${i},-1)" aria-label="Disminuir">−</button><span>${it.qty}</span><button onclick="changeQty(${i},1)" aria-label="Aumentar">+</button></div>
+        <span>${money(it.price)} c/u</span>
+      </div>
+      <div class="row"><span>Subtotal</span><b>${money(it.price * it.qty)}</b></div>
+    </div>`).join('');
+  if(document.getElementById('orderModal').style.display === 'flex') buildSummary();
+}
+function toggleCart(forceOpen){
+  const s = document.getElementById('cartSidebar');
+  if(forceOpen === true) s.classList.add('active'); else s.classList.toggle('active');
+}
+
+/* ===== PEDIDO, ENVÍOS Y CONFIANZA ===== */
+function generateOrderCode(){
+  const num = Math.floor(100000 + Math.random() * 900000);
+  return 'NP-' + num;
+}
+
+function togglePostalHint(){
+  const country = document.getElementById('cCountry').value;
+  const zipSpan = document.getElementById('zipReq');
+  const note = document.getElementById('shippingNote');
+  if(country === 'Colombia'){
+    zipSpan.innerText = '(opcional en Col.)';
+    note.innerHTML = '📦 <b>Envío Nacional (Colombia):</b> El valor mostrado corresponde a los productos. Si estás fuera de Popayán, te confirmaremos el valor del envío nacional por WhatsApp para despachar por transportadora asegurada.';
+  } else {
+    zipSpan.innerText = '* (obligatorio internacional)';
+    note.innerHTML = '✈️ <b>Envío Internacional (' + country + '):</b> Por favor asegúrate de incluir tu Código Postal y Documento/Pasaporte. Al confirmar el pedido, cotizaremos el envío internacional exacto y medios de pago internacionales por WhatsApp.';
+  }
+}
+
+function openOrder(){
+  if(!cart.length){ toast('Tu carrito está vacío'); return; }
+  currentOrderId = generateOrderCode();
+  document.getElementById('nequiNum').innerText = NEQUI;
+  togglePostalHint();
+  document.getElementById('orderModal').style.display = 'flex';
+  buildSummary();
+}
+function closeOrder(){ document.getElementById('orderModal').style.display = 'none'; }
+
+function getFormData(){
+  return {
+    orderId: currentOrderId,
+    name: document.getElementById('cName').value.trim(),
+    doc: document.getElementById('cDoc').value.trim(),
+    phone: document.getElementById('cPhone').value.trim(),
+    email: document.getElementById('cEmail').value.trim(),
+    country: document.getElementById('cCountry').value,
+    state: document.getElementById('cState').value.trim(),
+    city: document.getElementById('cCity').value.trim(),
+    zip: document.getElementById('cZip').value.trim(),
+    addr: document.getElementById('cAddr').value.trim(),
+    notes: document.getElementById('cNotes').value.trim()
+  };
+}
+
+function orderText(){
+  const d = getFormData();
+  const t = cartTotals();
+  let s = '🌿 ORDEN NATURAPURA #' + d.orderId + '\n';
+  s += '====================================\n';
+  s += 'DATOS DEL CLIENTE Y ENVÍO:\n';
+  s += '• Nombre: ' + (d.name || '(pendiente)') + '\n';
+  s += '• Documento/ID: ' + (d.doc || '(pendiente)') + '\n';
+  s += '• Teléfono/WhatsApp: ' + (d.phone || '(pendiente)') + '\n';
+  s += '• Correo: ' + (d.email || '(pendiente)') + '\n';
+  s += '• País: ' + d.country + '\n';
+  s += '• Depto/Estado: ' + (d.state || '(pendiente)') + '\n';
+  s += '• Ciudad: ' + (d.city || '(pendiente)') + '\n';
+  s += '• Código Postal: ' + (d.zip || 'N/A') + '\n';
+  s += '• Dirección: ' + (d.addr || '(pendiente)') + '\n';
+  if(d.notes) s += '• Notas: ' + d.notes + '\n';
+  s += '\nDETALLE DE PRODUCTOS:\n';
+  cart.forEach(it => {
+    s += '- ' + it.name + ' (x' + it.qty + ') -> ' + money(it.price * it.qty) + '\n';
+  });
+  s += '\nTotal artículos: ' + t.units + '\n';
+  s += 'SUBTOTAL PRODUCTOS: ' + money(t.total) + ' (+ envío según destino)\n';
+  s += '====================================\n';
+  s += 'Pago Nequi Oficial: ' + NEQUI;
+  return s;
+}
+
+function buildSummary(){ document.getElementById('orderSummary').textContent = orderText(); }
+
+function copyText(txt, successMsg){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(() => toast(successMsg)).catch(() => fallbackCopy(txt, successMsg));
+  } else fallbackCopy(txt, successMsg);
+}
+function fallbackCopy(txt, successMsg){
+  const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); toast(successMsg); }catch(e){ toast('No se pudo copiar automáticamente'); }
+  document.body.removeChild(ta);
+}
+function copyNequi(){ copyText(NEQUI, 'Número Nequi copiado ✅'); }
+function copyOrderSummary(){ copyText(orderText(), 'Resumen de orden copiado ✅'); }
+
+/* ===== ENVÍO AUTOMÁTICO A CORREO + WHATSAPP ===== */
+async function confirmOrder(){
+  if(!cart.length){ toast('Tu carrito está vacío'); return; }
+  const d = getFormData();
+  const t = cartTotals();
+
+  // Validación estricta para que no falte ningún dato de guía
+  if(!d.name || !d.doc || !d.phone || !d.email || !d.state || !d.city || !d.addr){
+    alert('Por favor completa todos los campos obligatorios (*) para generar tu guía de envío de forma segura.');
+    return;
+  }
+  if(d.country !== 'Colombia' && !d.zip){
+    alert('Para envíos internacionales (' + d.country + ') el Código Postal es obligatorio.');
+    return;
+  }
+
+  const btn = document.getElementById('btnConfirm');
+  btn.disabled = true;
+  btn.innerText = '⏳ Registrando orden en correo y abriendo WhatsApp...';
+
+  const summary = orderText();
+
+  // 1. Enviar copia de respaldo al correo electrónico de la tienda vía FormSubmit (AJAX sin salir de la página)
+  try {
+    await fetch('https://formsubmit.co/ajax/' + STORE_EMAIL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        _subject: 'Nuevo Pedido NaturaPura #' + d.orderId + ' - ' + d.name + ' (' + d.city + ', ' + d.country + ')',
+        _template: 'table',
+        Orden: d.orderId,
+        Cliente: d.name,
+        Documento_ID: d.doc,
+        WhatsApp: d.phone,
+        Correo_Cliente: d.email,
+        Pais: d.country,
+        Departamento_Estado: d.state,
+        Ciudad: d.city,
+        Codigo_Postal: d.zip || 'No aplica',
+        Direccion_Exacta: d.addr,
+        Notas_Entrega: d.notes || 'Ninguna',
+        Productos: cart.map(it => it.name + ' x' + it.qty + ' (' + money(it.price * it.qty) + ')').join(' | '),
+        Total_Productos: money(t.total),
+        Estado_Pago: 'Pendiente verificación de comprobante por WhatsApp'
+      })
+    });
+  } catch (err) {
+    console.warn('No se pudo conectar con el servicio de correo en este momento:', err);
+  }
+
+  // 2. Abrir WhatsApp con toda la orden lista para enviar el comprobante
+  const waMsg = summary + '\n\nHola NaturaPura 👋, acabo de registrar mi orden #' + d.orderId + '. Adjunto mi comprobante de pago / solicito confirmación de envío.';
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(waMsg), '_blank');
+
+  btn.disabled = false;
+  btn.innerText = '✅ Confirmar pedido (Guardar en Correo y abrir WhatsApp)';
+  toast('¡Orden #' + d.orderId + ' registrada! Envía tu comprobante en WhatsApp.');
+}
+
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeImage(); closeModal(); closeOrder(); } });
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
