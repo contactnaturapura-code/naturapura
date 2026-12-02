@@ -6,6 +6,8 @@
 <title>NaturaPura — Productos capilares naturales</title>
 <meta name="description" content="NaturaPura: shampoo, acondicionador y kits capilares artesanales hechos con plantas medicinales. Envíos nacionales e internacionales.">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Librería para generar el PDF del cliente -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -50,6 +52,8 @@ body{font-family:'Montserrat',sans-serif;line-height:1.6;color:#333;background:#
 .btn.alt{background:#fff;color:var(--v);border:1px solid var(--v)}
 .btn.alt:hover{background:#e6f7f1}
 .btn.red{background:#b3402f}
+.btn.pdf{background:#2b547e;color:#fff}
+.btn.pdf:hover{background:#1e3c5c}
 
 /* HISTORIA */
 .historia{background:var(--beige);padding:50px 20px;margin:40px 0}
@@ -131,6 +135,7 @@ details li{margin-bottom:6px}
 .nequi .titular{font-size:.85rem;color:#5a1740;font-weight:600}
 .aviso{font-size:.83rem;color:#444;background:#f0f4f8;padding:10px;border-radius:6px;margin-bottom:12px;border-left:4px solid var(--v)}
 .action-btns{display:flex;flex-direction:column;gap:8px}
+.row-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btn-wa{background:#25d366;font-weight:600;font-size:.98rem}.btn-wa:hover{background:#1ebe5d}
 
 /* CONTACTO / FOOTER */
@@ -139,7 +144,7 @@ details li{margin-bottom:6px}
 .contacto p{margin:10px 0;font-size:1.1rem}
 .contacto a{color:var(--v);text-decoration:none;font-weight:bold}
 footer{background:var(--v);color:#fff;text-align:center;padding:15px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5000;font-size:.9rem}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 20px;border-radius:25px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5000;font-size:.92rem;text-align:center;max-width:90%}
 #toast.on{opacity:1}
 @keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
 @media(max-width:768px){
@@ -147,7 +152,7 @@ footer{background:var(--v);color:#fff;text-align:center;padding:15px}
   .nav-list{gap:10px}
   .hero h1{font-size:2rem}
   .cart-sidebar{width:100%}
-  .form-grid{grid-template-columns:1fr}
+  .form-grid, .row-btns{grid-template-columns:1fr}
   .trust-steps{grid-template-columns:1fr}
 }
 </style>
@@ -304,24 +309,24 @@ footer{background:var(--v);color:#fff;text-align:center;padding:15px}
   </div>
 </div>
 
-<!-- MODAL PEDIDO CON DATOS COMPLETOS Y SEGURIDAD -->
+<!-- MODAL PEDIDO CON DATOS COMPLETOS, PDF Y ENVÍO REAL -->
 <div id="orderModal" class="modal" onclick="if(event.target===this)closeOrder()">
   <div class="modal-box">
     <button class="close" onclick="closeOrder()" aria-label="Cerrar">&times;</button>
     <h3>Datos de Envío y Pago Seguro 🔒</h3>
 
-    <!-- BLOQUE DE CONFIANZA PARA EL CLIENTE -->
+    <!-- BLOQUE DE CONFIANZA -->
     <div class="trust-banner">
       <strong>🛡️ Tu compra está protegida en todo momento</strong>
-      Recibirás confirmación inmediata por correo y WhatsApp, junto con el número de guía de transportadora una vez despachemos tu pedido.
+      Recibirás confirmación inmediata por correo y WhatsApp, además puedes descargar tu comprobante en PDF con el número de orden único.
       <div class="trust-steps">
         <div class="trust-step"><b>1. Registra tus datos</b>Generamos tu orden única</div>
-        <div class="trust-step"><b>2. Pago verificado</b>Transfiere y envía soporte</div>
+        <div class="trust-step"><b>2. Descarga PDF / Paga</b>Guarda tu respaldo oficial</div>
         <div class="trust-step"><b>3. Envío rastreable</b>Recibe tu guía de entrega</div>
       </div>
     </div>
 
-    <div class="form">
+    <div class="form" id="orderFormFields">
       <div class="form-grid">
         <div>
           <label for="cName">Nombre completo *</label>
@@ -376,7 +381,7 @@ footer{background:var(--v);color:#fff;text-align:center;padding:15px}
     </div>
 
     <div class="shipping-note" id="shippingNote">
-      📦 <b>Nota sobre el envío:</b> El valor mostrado corresponde a los productos. Si estás fuera de Popayán o en el exterior, confirmaremos contigo por WhatsApp el costo exacto de la transportadora según tu ciudad/país antes o junto con tu comprobante.
+      📦 <b>Envío Nacional (Colombia):</b> El valor mostrado corresponde a los productos. Si estás fuera de Popayán, te confirmaremos el valor del envío nacional por WhatsApp para despachar por transportadora asegurada.
     </div>
 
     <h4>Resumen oficial de tu orden</h4>
@@ -390,15 +395,39 @@ footer{background:var(--v);color:#fff;text-align:center;padding:15px}
     </div>
 
     <p class="aviso">
-      ✅ <b>Respaldo doble:</b> Al pulsar el botón verde, tus datos quedarán registrados automáticamente en nuestro correo oficial (<b>contactnatura@gmail.com</b>) y se abrirá nuestro WhatsApp para que nos envíes la captura de tu pago o coordines el envío internacional.
+      ✅ <b>Respaldo completo:</b> Puedes descargar tu comprobante en <b>PDF</b>. Al confirmar, tu pedido se enviará automáticamente a nuestro correo oficial (<b>contactnatura@gmail.com</b>), se abrirá <b>WhatsApp</b> y el carrito se reiniciará desde cero.
     </p>
 
     <div class="action-btns">
-      <button class="btn btn-wa" id="btnConfirm" style="width:100%;padding:12px" onclick="confirmOrder()">✅ Confirmar pedido (Guardar en Correo y abrir WhatsApp)</button>
-      <button class="btn alt" style="width:100%;padding:9px" onclick="copyOrderSummary()">📄 Copiar resumen del pedido</button>
+      <div class="row-btns">
+        <button class="btn pdf" style="width:100%;padding:11px" onclick="downloadOrderPDF()">📥 Descargar Orden en PDF</button>
+        <button class="btn alt" style="width:100%;padding:11px" onclick="copyOrderSummary()">📄 Copiar texto del pedido</button>
+      </div>
+      <button class="btn btn-wa" id="btnConfirm" style="width:100%;padding:13px" onclick="confirmOrder()">✅ Confirmar pedido (Enviar a Correo y WhatsApp)</button>
     </div>
   </div>
 </div>
+
+<!-- FORMULARIO OCULTO E IFRAME PARA ENVÍO CONFIABLE AL CORREO SIN RECARGAR LA PÁGINA -->
+<iframe name="hiddenMailFrame" id="hiddenMailFrame" style="display:none;"></iframe>
+<form id="realMailForm" action="https://formsubmit.co/contactnatura@gmail.com" method="POST" target="hiddenMailFrame" style="display:none;">
+  <input type="hidden" name="_subject" id="f_subject">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="Numero_Orden" id="f_order">
+  <input type="hidden" name="Cliente" id="f_name">
+  <input type="hidden" name="Documento_ID" id="f_doc">
+  <input type="hidden" name="Telefono_WhatsApp" id="f_phone">
+  <input type="hidden" name="Correo_Cliente" id="f_email">
+  <input type="hidden" name="Pais" id="f_country">
+  <input type="hidden" name="Departamento_Estado" id="f_state">
+  <input type="hidden" name="Ciudad" id="f_city">
+  <input type="hidden" name="Codigo_Postal" id="f_zip">
+  <input type="hidden" name="Direccion_Exacta" id="f_addr">
+  <input type="hidden" name="Notas_Entrega" id="f_notes">
+  <input type="hidden" name="Productos_Comprados" id="f_products">
+  <input type="hidden" name="Total_Productos" id="f_total">
+</form>
 
 <div id="toast"></div>
 
@@ -409,7 +438,6 @@ const EXTS = [IMG_EXT, 'png', 'jpg', 'jpeg', 'webp', 'PNG', 'JPG', 'JPEG', 'WEBP
 const IMG_DIR = '';
 const NEQUI = '3104493773';
 const WA = '573239229622';
-const STORE_EMAIL = 'contactnatura@gmail.com'; // Correo donde llegarán los pedidos automáticamente
 
 /* ===== CATÁLOGO ===== */
 const B_CAS = [
@@ -512,7 +540,7 @@ let currentOrderId = '';
 
 function toast(msg){
   const t = document.getElementById('toast'); t.innerText = msg; t.classList.add('on');
-  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600);
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3200);
 }
 function addToCart(id){
   const p = PRODUCTS.find(x => x.id === id); if(!p) return;
@@ -550,10 +578,12 @@ function updateCart(){
 }
 function toggleCart(forceOpen){
   const s = document.getElementById('cartSidebar');
-  if(forceOpen === true) s.classList.add('active'); else s.classList.toggle('active');
+  if(forceOpen === true) s.classList.add('active');
+  else if(forceOpen === false) s.classList.remove('active');
+  else s.classList.toggle('active');
 }
 
-/* ===== PEDIDO, ENVÍOS Y CONFIANZA ===== */
+/* ===== PEDIDO, ENVÍOS Y REINICIO ===== */
 function generateOrderCode(){
   const num = Math.floor(100000 + Math.random() * 900000);
   return 'NP-' + num;
@@ -596,6 +626,19 @@ function getFormData(){
     addr: document.getElementById('cAddr').value.trim(),
     notes: document.getElementById('cNotes').value.trim()
   };
+}
+
+function validateOrderForm(){
+  const d = getFormData();
+  if(!d.name || !d.doc || !d.phone || !d.email || !d.state || !d.city || !d.addr){
+    alert('Por favor completa todos los campos obligatorios (*) para generar tu guía de envío de forma segura.');
+    return false;
+  }
+  if(d.country !== 'Colombia' && !d.zip){
+    alert('Para envíos internacionales (' + d.country + ') el Código Postal es obligatorio.');
+    return false;
+  }
+  return true;
 }
 
 function orderText(){
@@ -641,66 +684,165 @@ function fallbackCopy(txt, successMsg){
 function copyNequi(){ copyText(NEQUI, 'Número Nequi copiado ✅'); }
 function copyOrderSummary(){ copyText(orderText(), 'Resumen de orden copiado ✅'); }
 
-/* ===== ENVÍO AUTOMÁTICO A CORREO + WHATSAPP ===== */
-async function confirmOrder(){
+/* ===== DESCARGAR COMPROBANTE EN PDF PARA EL CLIENTE ===== */
+function downloadOrderPDF(){
   if(!cart.length){ toast('Tu carrito está vacío'); return; }
+  if(!validateOrderForm()) return;
+
+  if(!window.jspdf || !window.jspdf.jsPDF){
+    alert('El generador de PDF aún está cargando. Intenta de nuevo en unos segundos.');
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
   const d = getFormData();
   const t = cartTotals();
+  const fecha = new Date().toLocaleString('es-CO');
 
-  // Validación estricta para que no falte ningún dato de guía
-  if(!d.name || !d.doc || !d.phone || !d.email || !d.state || !d.city || !d.addr){
-    alert('Por favor completa todos los campos obligatorios (*) para generar tu guía de envío de forma segura.');
-    return;
-  }
-  if(d.country !== 'Colombia' && !d.zip){
-    alert('Para envíos internacionales (' + d.country + ') el Código Postal es obligatorio.');
-    return;
-  }
+  // Encabezado verde NaturaPura
+  doc.setFillColor(0, 123, 94);
+  doc.rect(0, 0, 210, 34, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(20);
+  doc.text('NaturaPura', 15, 16);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  doc.text('Productos Capilares Artesanales · Popayán, Colombia', 15, 23);
+  doc.text('WhatsApp: +57 323 922 9622 | contactnatura@gmail.com', 15, 29);
 
-  const btn = document.getElementById('btnConfirm');
-  btn.disabled = true;
-  btn.innerText = '⏳ Registrando orden en correo y abriendo WhatsApp...';
+  // Título de orden
+  doc.setTextColor(0, 95, 70);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(14);
+  doc.text('COMPROBANTE DE ORDEN #' + d.orderId, 15, 46);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9.5);
+  doc.setTextColor(100, 100, 100);
+  doc.text('Fecha de emisión: ' + fecha, 15, 52);
 
+  // Caja de datos del cliente
+  doc.setDrawColor(200, 225, 215);
+  doc.setFillColor(246, 252, 249);
+  doc.roundedRect(15, 57, 180, 56, 3, 3, 'FD');
+
+  doc.setTextColor(30, 30, 30);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10.5);
+  doc.text('DATOS DEL CLIENTE Y DESTINO DE ENVÍO', 20, 65);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9.5);
+  doc.text('Cliente: ' + d.name, 20, 73);
+  doc.text('Documento / ID: ' + d.doc, 115, 73);
+  doc.text('Teléfono / WhatsApp: ' + d.phone, 20, 80);
+  doc.text('Correo: ' + d.email, 115, 80);
+  doc.text('País: ' + d.country + '   |   Depto/Estado: ' + d.state, 20, 87);
+  doc.text('Ciudad: ' + d.city + '   |   Código Postal: ' + (d.zip || 'N/A'), 20, 94);
+  doc.text('Dirección: ' + d.addr, 20, 101);
+  if(d.notes) doc.text('Notas: ' + d.notes, 20, 108);
+
+  // Tabla de productos
+  let y = 124;
+  doc.setFillColor(0, 123, 94);
+  doc.rect(15, y - 6, 180, 9, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('helvetica', 'bold');
+  doc.text('Producto', 18, y);
+  doc.text('Cant.', 125, y);
+  doc.text('Unitario', 143, y);
+  doc.text('Subtotal', 170, y);
+
+  y += 9;
+  doc.setTextColor(40, 40, 40);
+  doc.setFont('helvetica', 'normal');
+  cart.forEach(it => {
+    doc.text(it.name.substring(0, 52), 18, y);
+    doc.text(String(it.qty), 128, y);
+    doc.text(money(it.price), 143, y);
+    doc.text(money(it.price * it.qty), 170, y);
+    doc.setDrawColor(235, 235, 235);
+    doc.line(15, y + 3, 195, y + 3);
+    y += 9;
+  });
+
+  // Totales
+  y += 4;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.setTextColor(0, 123, 94);
+  doc.text('Total artículos: ' + t.units, 120, y);
+  y += 7;
+  doc.text('SUBTOTAL PRODUCTOS: ' + money(t.total), 120, y);
+
+  // Bloque de seguridad y pago
+  y += 14;
+  doc.setFillColor(253, 238, 246);
+  doc.setDrawColor(224, 164, 196);
+  doc.roundedRect(15, y, 180, 32, 3, 3, 'FD');
+  doc.setTextColor(122, 31, 87);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10);
+  doc.text('INFORMACIÓN DE PAGO OFICIAL Y GARANTÍA', 20, y + 8);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(50, 50, 50);
+  doc.text('• Nequi Oficial NaturaPura (Colombia): ' + NEQUI, 20, y + 15);
+  doc.text('• El valor del envío nacional o internacional se confirma por WhatsApp según destino.', 20, y + 21);
+  doc.text('• Conserva este PDF como respaldo de tu compra. Recibirás tu guía de rastreo al despachar.', 20, y + 27);
+
+  doc.save('Orden_NaturaPura_' + d.orderId + '.pdf');
+  toast('Comprobante PDF descargado 📄✅');
+}
+
+/* ===== REINICIAR TODO DESDE CERO ===== */
+function resetStoreAfterOrder(){
+  cart = [];
+  updateCart();
+  ['cName','cDoc','cPhone','cEmail','cState','cCity','cZip','cAddr','cNotes'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.value = '';
+  });
+  document.getElementById('cCountry').value = 'Colombia';
+  closeOrder();
+  toggleCart(false);
+}
+
+/* ===== ENVÍO REAL A CORREO + WHATSAPP + LIMPIEZA ===== */
+function confirmOrder(){
+  if(!cart.length){ toast('Tu carrito está vacío'); return; }
+  if(!validateOrderForm()) return;
+
+  const d = getFormData();
+  const t = cartTotals();
   const summary = orderText();
 
-  // 1. Enviar copia de respaldo al correo electrónico de la tienda vía FormSubmit (AJAX sin salir de la página)
-  try {
-    await fetch('https://formsubmit.co/ajax/' + STORE_EMAIL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        _subject: 'Nuevo Pedido NaturaPura #' + d.orderId + ' - ' + d.name + ' (' + d.city + ', ' + d.country + ')',
-        _template: 'table',
-        Orden: d.orderId,
-        Cliente: d.name,
-        Documento_ID: d.doc,
-        WhatsApp: d.phone,
-        Correo_Cliente: d.email,
-        Pais: d.country,
-        Departamento_Estado: d.state,
-        Ciudad: d.city,
-        Codigo_Postal: d.zip || 'No aplica',
-        Direccion_Exacta: d.addr,
-        Notas_Entrega: d.notes || 'Ninguna',
-        Productos: cart.map(it => it.name + ' x' + it.qty + ' (' + money(it.price * it.qty) + ')').join(' | '),
-        Total_Productos: money(t.total),
-        Estado_Pago: 'Pendiente verificación de comprobante por WhatsApp'
-      })
-    });
-  } catch (err) {
-    console.warn('No se pudo conectar con el servicio de correo en este momento:', err);
-  }
+  // 1. Llenar y enviar formulario oculto real a contactnatura@gmail.com (funciona en local y en GitHub Pages)
+  document.getElementById('f_subject').value = 'Nuevo Pedido NaturaPura #' + d.orderId + ' - ' + d.name + ' (' + d.city + ', ' + d.country + ')';
+  document.getElementById('f_order').value = d.orderId;
+  document.getElementById('f_name').value = d.name;
+  document.getElementById('f_doc').value = d.doc;
+  document.getElementById('f_phone').value = d.phone;
+  document.getElementById('f_email').value = d.email;
+  document.getElementById('f_country').value = d.country;
+  document.getElementById('f_state').value = d.state;
+  document.getElementById('f_city').value = d.city;
+  document.getElementById('f_zip').value = d.zip || 'No aplica';
+  document.getElementById('f_addr').value = d.addr;
+  document.getElementById('f_notes').value = d.notes || 'Ninguna';
+  document.getElementById('f_products').value = cart.map(it => it.name + ' x' + it.qty + ' (' + money(it.price * it.qty) + ')').join(' | ');
+  document.getElementById('f_total').value = money(t.total);
 
-  // 2. Abrir WhatsApp con toda la orden lista para enviar el comprobante
+  document.getElementById('realMailForm').submit();
+
+  // 2. Abrir WhatsApp con el pedido completo
   const waMsg = summary + '\n\nHola NaturaPura 👋, acabo de registrar mi orden #' + d.orderId + '. Adjunto mi comprobante de pago / solicito confirmación de envío.';
   window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(waMsg), '_blank');
 
-  btn.disabled = false;
-  btn.innerText = '✅ Confirmar pedido (Guardar en Correo y abrir WhatsApp)';
-  toast('¡Orden #' + d.orderId + ' registrada! Envía tu comprobante en WhatsApp.');
+  // 3. Limpiar carrito, formulario y cerrar ventanas para iniciar de cero
+  resetStoreAfterOrder();
+  toast('¡Pedido #' + d.orderId + ' enviado! Carrito reiniciado desde cero 🌿');
 }
 
 document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeImage(); closeModal(); closeOrder(); } });
