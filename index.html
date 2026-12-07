@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"> 
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NaturaPura — Productos capilares naturales</title>
 <meta name="description" content="NaturaPura: shampoo, acondicionador y kits capilares artesanales hechos con plantas medicinales. Envíos nacionales e internacionales.">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- Librería para generar el PDF del cliente -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -20,17 +19,65 @@ body{font-family:'Montserrat',sans-serif;line-height:1.6;color:#333;background:#
 .brand{display:flex;align-items:center;text-decoration:none}
 .logo{height:50px;margin-right:10px;border-radius:8px}
 .brand-name{font-size:1.6rem;font-weight:600;color:var(--v)}
-.nav-list{list-style:none;display:flex;gap:18px;flex-wrap:wrap}
-.nav-list a{text-decoration:none;color:#333;font-weight:500;font-size:.95rem;transition:color .3s}
+.nav-list{list-style:none;display:flex;gap:16px;flex-wrap:wrap}
+.nav-list a{text-decoration:none;color:#333;font-weight:500;font-size:.93rem;transition:color .3s}
 .nav-list a:hover{color:var(--v)}
 .cart{position:relative;cursor:pointer;font-size:1.6rem;background:none;border:none}
 .cart-count{position:absolute;top:-8px;right:-10px;background:red;color:#fff;font-size:.8rem;padding:2px 6px;border-radius:50%}
 
 /* HERO */
-.hero{text-align:center;padding:70px 20px;background:linear-gradient(135deg,#e6f7f1,#fff)}
-.hero h1{font-size:2.5rem;color:var(--v);margin-bottom:20px}
-.hero p{font-size:1.2rem;max-width:700px;margin:0 auto 22px;color:#555}
-.trust-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #bfe3d7;color:var(--vo);padding:8px 16px;border-radius:30px;font-size:.88rem;font-weight:600;margin-bottom:20px;box-shadow:0 2px 6px rgba(0,123,94,.08)}
+.hero{text-align:center;padding:55px 20px 45px;background:linear-gradient(135deg,#e6f7f1,#fff)}
+.hero h1{font-size:2.4rem;color:var(--v);margin-bottom:16px}
+.hero p{font-size:1.15rem;max-width:700px;margin:0 auto 20px;color:#555}
+.trust-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #bfe3d7;color:var(--vo);padding:8px 16px;border-radius:30px;font-size:.86rem;font-weight:600;margin-bottom:18px;box-shadow:0 2px 6px rgba(0,123,94,.08)}
+
+/* SECCIÓN DE VIDEOS PUBLICITARIOS (VITRINA INMEDIATA) */
+.video-showcase{background:linear-gradient(180deg,#fff 0%,#f2f9f6 100%);padding:36px 20px 44px;border-bottom:1px solid #e3efe9}
+.video-showcase .inner{max-width:1200px;margin:0 auto}
+.video-header{text-align:center;margin-bottom:24px}
+.video-badge{display:inline-block;background:#e6f7f1;color:var(--v);font-weight:700;font-size:.78rem;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.video-header h2{font-size:1.85rem;color:var(--v);margin-bottom:6px}
+.video-header p{color:#666;font-size:.98rem}
+
+.video-rail{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;align-items:stretch}
+.v-card{background:#111;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 8px 20px rgba(0,0,0,.14);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;border:2px solid transparent}
+.v-card:hover{transform:translateY(-6px);box-shadow:0 12px 26px rgba(0,123,94,.22);border-color:var(--v)}
+.v-media{position:relative;width:100%;height:330px;background:#000;cursor:pointer;overflow:hidden}
+.v-media video{width:100%;height:100%;object-fit:cover;display:block}
+.v-tag{position:absolute;top:10px;left:10px;background:rgba(0,123,94,.9);color:#fff;font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:20px;backdrop-filter:blur(4px);z-index:2}
+.v-play-icon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.22);transition:background .3s;z-index:2}
+.v-card:hover .v-play-icon{background:rgba(0,0,0,.08)}
+.v-play-circle{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--v);display:flex;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:0 4px 12px rgba(0,0,0,.3);padding-left:3px}
+.v-mute-btn{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.65);color:#fff;border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:.85rem;z-index:3;display:flex;align-items:center;justify-content:center}
+.v-info{background:#fff;padding:12px;display:flex;flex-direction:column;gap:8px;flex-grow:1;justify-content:space-between}
+.v-title{font-size:.88rem;font-weight:700;color:#222;line-height:1.3}
+.v-sub{font-size:.78rem;color:#666}
+.v-cta{background:var(--v);color:#fff;border:none;border-radius:8px;padding:8px 10px;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;width:100%;transition:background .25s}
+.v-cta:hover{background:var(--vo)}
+
+/* PLUGIN FLOTANTE DE VIDEOS (ESQUINA INFERIOR IZQUIERDA) */
+.video-plugin{position:fixed;bottom:20px;left:20px;z-index:1800;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--v);border-radius:50px;padding:6px 16px 6px 6px;box-shadow:0 6px 20px rgba(0,0,0,.2);cursor:pointer;transition:transform .25s}
+.video-plugin:hover{transform:scale(1.04)}
+.vp-thumb{width:46px;height:46px;border-radius:50%;overflow:hidden;position:relative;border:2px solid #25d366;flex-shrink:0;background:#000}
+.vp-thumb video{width:100%;height:100%;object-fit:cover}
+.vp-pulse{position:absolute;top:-2px;right:-2px;width:12px;height:12px;background:#ff3b30;border-radius:50%;border:2px solid #fff;animation:pulse 1.5s infinite}
+.vp-text{line-height:1.2}
+.vp-text small{display:block;font-size:.7rem;color:var(--v);font-weight:700;text-transform:uppercase}
+.vp-text span{font-size:.84rem;font-weight:600;color:#222}
+.vp-close{background:none;border:none;color:#888;font-size:1.1rem;cursor:pointer;margin-left:4px;padding:0 4px}
+@keyframes pulse{0%{transform:scale(.95);box-shadow:0 0 0 0 rgba(255,59,48,.7)}70%{transform:scale(1);box-shadow:0 0 0 8px rgba(255,59,48,0)}100%{transform:scale(.95);box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+
+/* MODAL REPRODUCTOR FULLSCREEN (ESTILO REELS) */
+.v-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:4000;align-items:center;justify-content:center;padding:15px}
+.v-modal-box{background:#161616;border-radius:16px;max-width:440px;width:100%;overflow:hidden;position:relative;box-shadow:0 10px 35px rgba(0,0,0,.6);border:1px solid #333}
+.v-modal-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#1f1f1f;color:#fff}
+.v-modal-top span{font-size:.9rem;font-weight:600;color:#7ee2c4}
+.v-modal-close{background:none;border:none;color:#fff;font-size:1.8rem;cursor:pointer;line-height:1}
+.v-modal-player{width:100%;max-height:66vh;background:#000;display:block}
+.v-modal-controls{padding:14px 16px;background:#1f1f1f;color:#fff;display:flex;flex-direction:column;gap:10px}
+.v-modal-nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.v-nav-btn{background:#2d2d2d;color:#fff;border:1px solid #444;padding:7px 14px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:.85rem}
+.v-nav-btn:hover{background:var(--v);border-color:var(--v)}
 
 /* SECCIONES */
 .sec{max-width:1200px;margin:40px auto;padding:0 20px}
@@ -147,10 +194,18 @@ footer{background:var(--v);color:#fff;text-align:center;padding:15px}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 20px;border-radius:25px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5000;font-size:.92rem;text-align:center;max-width:90%}
 #toast.on{opacity:1}
 @keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+
+@media(max-width:1024px){
+  .video-rail{grid-template-columns:repeat(3,1fr)}
+}
 @media(max-width:768px){
   .container{flex-wrap:wrap}
   .nav-list{gap:10px}
-  .hero h1{font-size:2rem}
+  .hero h1{font-size:1.95rem}
+  .video-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px}
+  .v-card{min-width:240px;scroll-snap-align:center}
+  .video-plugin{bottom:14px;left:14px;padding:5px 12px 5px 5px}
+  .vp-text span{font-size:.78rem}
   .cart-sidebar{width:100%}
   .form-grid, .row-btns{grid-template-columns:1fr}
   .trust-steps{grid-template-columns:1fr}
@@ -169,12 +224,13 @@ footer{background:var(--v);color:#fff;text-align:center;padding:15px}
     <nav aria-label="Menú principal">
       <ul class="nav-list">
         <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#videos">Videos</a></li>
         <li><a href="#productos">Productos</a></li>
         <li><a href="#historia">Nuestra historia</a></li>
         <li><a href="#beneficios">Beneficios naturales</a></li>
         <li><a href="#consejos">Consejos capilares</a></li>
         <li><a href="#contacto">Contacto</a></li>
-        <li><a href="#" onclick="toggleCart();return false;">Carrito de compras</a></li>
+        <li><a href="#" onclick="toggleCart();return false;">Carrito</a></li>
       </ul>
     </nav>
     <button class="cart" onclick="toggleCart()" aria-label="Abrir carrito">🛒<span id="cartCount" class="cart-count">0</span></button>
@@ -186,7 +242,22 @@ footer{background:var(--v);color:#fff;text-align:center;padding:15px}
   <div class="trust-pill">🔒 Compra Protegida · Envíos Nacionales e Internacionales con Guía de Rastreo</div>
   <h1>Bienvenido a NaturaPura 🌿</h1>
   <p>Tratamiento Capilar (Shampoo y acondicionadores) artesanales hechos con plantas medicinales y saberes ancestrales. ¡Cuida tu cabello de forma natural!</p>
-  <a href="#productos" class="btn" style="text-decoration:none;display:inline-block;padding:12px 24px;font-size:1rem">Ver productos</a>
+  <div class="btns">
+    <a href="#productos" class="btn" style="text-decoration:none;display:inline-block;padding:12px 24px;font-size:1rem">Ver productos</a>
+    <button class="btn alt" style="padding:12px 20px;font-size:1rem" onclick="openVideoModal(0)">▶ Ver spot publicitario</button>
+  </div>
+</section>
+
+<!-- VITRINA INMEDIATA DE VIDEOS PUBLICITARIOS -->
+<section id="videos" class="video-showcase">
+  <div class="inner">
+    <div class="video-header">
+      <span class="video-badge">🎬 NaturaPura en Acción</span>
+      <h2>Conoce nuestros tratamientos capilares</h2>
+      <p>Toca cualquier video para verlo en pantalla completa con sonido o agrega el producto directo a tu carrito</p>
+    </div>
+    <div class="video-rail" id="videoRail"></div>
+  </div>
 </section>
 
 <!-- PRODUCTOS -->
@@ -278,6 +349,42 @@ footer{background:var(--v);color:#fff;text-align:center;padding:15px}
 
 <footer><p>&copy; 2026 NaturaPura. Todos los derechos reservados.</p></footer>
 
+<!-- PLUGIN FLOTANTE DE VIDEOS PUBLICITARIOS -->
+<div class="video-plugin" id="videoPlugin" onclick="openVideoModal(0)" title="Ver videos publicitarios de NaturaPura">
+  <div class="vp-thumb">
+    <video id="pluginPreviewVideo" muted loop autoplay playsinline></video>
+    <span class="vp-pulse"></span>
+  </div>
+  <div class="vp-text">
+    <small>▶ Ver Videos</small>
+    <span>NaturaPura en acción</span>
+  </div>
+  <button class="vp-close" onclick="event.stopPropagation();document.getElementById('videoPlugin').style.display='none'" aria-label="Ocultar widget">&times;</button>
+</div>
+
+<!-- MODAL REPRODUCTOR DE VIDEOS ESTILO REELS -->
+<div id="videoModal" class="v-modal" onclick="if(event.target===this)closeVideoModal()">
+  <div class="v-modal-box">
+    <div class="v-modal-top">
+      <span id="vmTag">Video 1 de 5</span>
+      <button class="v-modal-close" onclick="closeVideoModal()" aria-label="Cerrar">&times;</button>
+    </div>
+    <video id="vmPlayer" class="v-modal-player" controls playsinline></video>
+    <div class="v-modal-controls">
+      <div>
+        <h4 id="vmTitle" style="font-size:1rem;margin-bottom:2px"></h4>
+        <p id="vmDesc" style="font-size:.82rem;color:#ccc"></p>
+      </div>
+      <button class="btn btn-wa" id="vmBuyBtn" style="width:100%;padding:10px">🛒 Agregar este producto al carrito</button>
+      <div class="v-modal-nav">
+        <button class="v-nav-btn" onclick="stepVideo(-1)">⬅ Anterior</button>
+        <span id="vmCounter" style="font-size:.82rem;color:#aaa">1 / 5</span>
+        <button class="v-nav-btn" onclick="stepVideo(1)">Siguiente ➡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL PRODUCTO -->
 <div id="imgModal" class="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal-box">
@@ -315,7 +422,6 @@ footer{background:var(--v);color:#fff;text-align:center;padding:15px}
     <button class="close" onclick="closeOrder()" aria-label="Cerrar">&times;</button>
     <h3>Datos de Envío y Pago Seguro 🔒</h3>
 
-    <!-- BLOQUE DE CONFIANZA -->
     <div class="trust-banner">
       <strong>🛡️ Tu compra está protegida en todo momento</strong>
       Recibirás confirmación inmediata por correo y WhatsApp, además puedes descargar tu comprobante en PDF con el número de orden único.
@@ -408,7 +514,7 @@ footer{background:var(--v);color:#fff;text-align:center;padding:15px}
   </div>
 </div>
 
-<!-- FORMULARIO OCULTO E IFRAME PARA ENVÍO CONFIABLE AL CORREO SIN RECARGAR LA PÁGINA -->
+<!-- FORMULARIO OCULTO E IFRAME PARA ENVÍO CONFIABLE AL CORREO -->
 <iframe name="hiddenMailFrame" id="hiddenMailFrame" style="display:none;"></iframe>
 <form id="realMailForm" action="https://formsubmit.co/contactnatura@gmail.com" method="POST" target="hiddenMailFrame" style="display:none;">
   <input type="hidden" name="_subject" id="f_subject">
@@ -435,9 +541,135 @@ footer{background:var(--v);color:#fff;text-align:center;padding:15px}
 /* ===== CONFIGURACIÓN ===== */
 const IMG_EXT = 'png';
 const EXTS = [IMG_EXT, 'png', 'jpg', 'jpeg', 'webp', 'PNG', 'JPG', 'JPEG', 'WEBP'].filter((e, i, a) => a.indexOf(e) === i);
+const VID_EXTS = ['mp4', 'MP4', 'webm', 'mov', 'MOV'];
 const IMG_DIR = '';
+const VID_DIR = ''; // Si mueves los videos a una carpeta 'videos/', cambia a 'videos/'
 const NEQUI = '3104493773';
 const WA = '573239229622';
+
+/* ===== VIDEOS PUBLICITARIOS (CON NOMBRES EXACTOS DE TU CARPETA) ===== */
+const VIDEOS = [
+  {
+    file: 'video1',
+    tag: '🥥 Línea Hidratación',
+    title: 'Shampoo Coco, Almendra y Sábila',
+    desc: 'Nutrición profunda y brillo natural desde la primera aplicación.',
+    productId: 'sh-cas',
+    cta: 'Comprar Shampoo Coco · $35.000'
+  },
+  {
+    file: 'video2',
+    tag: '🌿 Esencia Natural',
+    title: 'Poder Botánico Ancestral',
+    desc: 'Ingredientes puros extraídos de plantas medicinales.',
+    productId: 'kit-cas',
+    cta: 'Ver Kit Completo · $60.000'
+  },
+  {
+    file: 'vodeo3', // Respeta el nombre exacto de tu archivo "vodeo3"
+    tag: '✨ Resultados Reales',
+    title: 'Dúo Coco, Almendra y Sábila',
+    desc: 'Cabello suave, manejable y libre de frizz todos los días.',
+    productId: 'kit-cas',
+    cta: 'Agregar Dúo/Kit · $60.000'
+  },
+  {
+    file: 'video4',
+    tag: '💚 Fuerza y Vitalidad',
+    title: 'Tratamiento Eucalipto, Romero y Quina',
+    desc: 'Fortalece desde la raíz, controla la grasa y estimula el crecimiento.',
+    productId: 'sh-erq',
+    cta: 'Comprar Shampoo Quina · $35.000'
+  },
+  {
+    file: 'video5',
+    tag: '🌱 Línea Anticaída',
+    title: 'Shampoo & Acondicionador Eucalipto y Quina',
+    desc: 'La combinación perfecta para un cabello fuerte, sano y con volumen.',
+    productId: 'kit-erq',
+    cta: 'Agregar Kit Quina · $60.000'
+  }
+];
+
+function nextVidExt(el){
+  const i = el.dataset.vi === undefined ? 1 : +el.dataset.vi;
+  if(i < VID_EXTS.length){
+    el.dataset.vi = i + 1;
+    el.src = VID_DIR + el.dataset.vbase + '.' + VID_EXTS[i];
+  }
+}
+
+function renderVideos(){
+  const rail = document.getElementById('videoRail');
+  rail.innerHTML = VIDEOS.map((v, idx) => `
+    <div class="v-card">
+      <div class="v-media" onclick="openVideoModal(${idx})" onmouseenter="hoverPlay(this, true)" onmouseleave="hoverPlay(this, false)">
+        <span class="v-tag">${v.tag}</span>
+        <video src="${VID_DIR + v.file}.${VID_EXTS[0]}" data-vbase="${v.file}" data-vi="1" muted loop playsinline preload="metadata" onerror="nextVidExt(this)"></video>
+        <div class="v-play-icon"><div class="v-play-circle">▶</div></div>
+      </div>
+      <div class="v-info">
+        <div>
+          <div class="v-title">${v.title}</div>
+          <div class="v-sub">${v.desc}</div>
+        </div>
+        <button class="v-cta" onclick="addToCart('${v.productId}');toggleCart(true)">🛒 ${v.cta}</button>
+      </div>
+    </div>
+  `).join('');
+
+  // Cargar vista previa en el plugin flotante
+  const pv = document.getElementById('pluginPreviewVideo');
+  pv.dataset.vbase = VIDEOS[0].file;
+  pv.dataset.vi = '1';
+  pv.onerror = function(){ nextVidExt(this); };
+  pv.src = VID_DIR + VIDEOS[0].file + '.' + VID_EXTS[0];
+}
+
+function hoverPlay(container, play){
+  const vid = container.querySelector('video');
+  if(!vid) return;
+  if(play){ vid.play().catch(()=>{}); }
+  else { vid.pause(); }
+}
+
+let activeVideoIdx = 0;
+function openVideoModal(idx){
+  activeVideoIdx = idx;
+  const v = VIDEOS[idx];
+  const player = document.getElementById('vmPlayer');
+  player.dataset.vbase = v.file;
+  player.dataset.vi = '1';
+  player.onerror = function(){ nextVidExt(this); };
+  player.src = VID_DIR + v.file + '.' + VID_EXTS[0];
+  player.muted = false;
+
+  document.getElementById('vmTag').innerText = v.tag;
+  document.getElementById('vmTitle').innerText = v.title;
+  document.getElementById('vmDesc').innerText = v.desc;
+  document.getElementById('vmCounter').innerText = (idx + 1) + ' / ' + VIDEOS.length;
+  document.getElementById('vmBuyBtn').innerText = '🛒 ' + v.cta;
+  document.getElementById('vmBuyBtn').onclick = function(){
+    closeVideoModal();
+    addToCart(v.productId);
+    toggleCart(true);
+  };
+
+  document.getElementById('videoModal').style.display = 'flex';
+  player.play().catch(()=>{});
+}
+
+function stepVideo(dir){
+  const next = (activeVideoIdx + dir + VIDEOS.length) % VIDEOS.length;
+  openVideoModal(next);
+}
+
+function closeVideoModal(){
+  const player = document.getElementById('vmPlayer');
+  player.pause();
+  player.src = '';
+  document.getElementById('videoModal').style.display = 'none';
+}
 
 /* ===== CATÁLOGO ===== */
 const B_CAS = [
@@ -684,7 +916,7 @@ function fallbackCopy(txt, successMsg){
 function copyNequi(){ copyText(NEQUI, 'Número Nequi copiado ✅'); }
 function copyOrderSummary(){ copyText(orderText(), 'Resumen de orden copiado ✅'); }
 
-/* ===== DESCARGAR COMPROBANTE EN PDF PARA EL CLIENTE ===== */
+/* ===== DESCARGAR COMPROBANTE EN PDF ===== */
 function downloadOrderPDF(){
   if(!cart.length){ toast('Tu carrito está vacío'); return; }
   if(!validateOrderForm()) return;
@@ -700,7 +932,6 @@ function downloadOrderPDF(){
   const t = cartTotals();
   const fecha = new Date().toLocaleString('es-CO');
 
-  // Encabezado verde NaturaPura
   doc.setFillColor(0, 123, 94);
   doc.rect(0, 0, 210, 34, 'F');
   doc.setTextColor(255, 255, 255);
@@ -712,7 +943,6 @@ function downloadOrderPDF(){
   doc.text('Productos Capilares Artesanales · Popayán, Colombia', 15, 23);
   doc.text('WhatsApp: +57 323 922 9622 | contactnatura@gmail.com', 15, 29);
 
-  // Título de orden
   doc.setTextColor(0, 95, 70);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
@@ -722,7 +952,6 @@ function downloadOrderPDF(){
   doc.setTextColor(100, 100, 100);
   doc.text('Fecha de emisión: ' + fecha, 15, 52);
 
-  // Caja de datos del cliente
   doc.setDrawColor(200, 225, 215);
   doc.setFillColor(246, 252, 249);
   doc.roundedRect(15, 57, 180, 56, 3, 3, 'FD');
@@ -743,7 +972,6 @@ function downloadOrderPDF(){
   doc.text('Dirección: ' + d.addr, 20, 101);
   if(d.notes) doc.text('Notas: ' + d.notes, 20, 108);
 
-  // Tabla de productos
   let y = 124;
   doc.setFillColor(0, 123, 94);
   doc.rect(15, y - 6, 180, 9, 'F');
@@ -767,7 +995,6 @@ function downloadOrderPDF(){
     y += 9;
   });
 
-  // Totales
   y += 4;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
@@ -776,7 +1003,6 @@ function downloadOrderPDF(){
   y += 7;
   doc.text('SUBTOTAL PRODUCTOS: ' + money(t.total), 120, y);
 
-  // Bloque de seguridad y pago
   y += 14;
   doc.setFillColor(253, 238, 246);
   doc.setDrawColor(224, 164, 196);
@@ -818,7 +1044,6 @@ function confirmOrder(){
   const t = cartTotals();
   const summary = orderText();
 
-  // 1. Llenar y enviar formulario oculto real a contactnatura@gmail.com (funciona en local y en GitHub Pages)
   document.getElementById('f_subject').value = 'Nuevo Pedido NaturaPura #' + d.orderId + ' - ' + d.name + ' (' + d.city + ', ' + d.country + ')';
   document.getElementById('f_order').value = d.orderId;
   document.getElementById('f_name').value = d.name;
@@ -836,16 +1061,17 @@ function confirmOrder(){
 
   document.getElementById('realMailForm').submit();
 
-  // 2. Abrir WhatsApp con el pedido completo
   const waMsg = summary + '\n\nHola NaturaPura 👋, acabo de registrar mi orden #' + d.orderId + '. Adjunto mi comprobante de pago / solicito confirmación de envío.';
   window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(waMsg), '_blank');
 
-  // 3. Limpiar carrito, formulario y cerrar ventanas para iniciar de cero
   resetStoreAfterOrder();
   toast('¡Pedido #' + d.orderId + ' enviado! Carrito reiniciado desde cero 🌿');
 }
 
-document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeImage(); closeModal(); closeOrder(); } });
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ closeImage(); closeModal(); closeOrder(); closeVideoModal(); }
+});
+renderVideos();
 renderProducts();
 updateCart();
 </script>
